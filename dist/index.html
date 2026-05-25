@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIX Token Exchange v3 — 智能AI模型交易平台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-0C00BNXz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CN8JudSW.css">
+</head>
+<body>
+<div id="particle-bg"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="navbar" class="glass-nav">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <div class="logo-glow"></div>
+      <span class="logo-text">AIX<span class="accent">/TOKEN</span></span>
+      <span class="logo-badge">v3</span>
+    </div>
+    <div class="nav-links">
+      <a href="#dashboard" class="nav-link active" data-page="dashboard" data-i18n="nav.dashboard">📊 控制台</a>
+      <a href="#market" class="nav-link" data-page="market" data-i18n="nav.market">🧠 模型市场</a>
+      <a href="#portrait" class="nav-link" data-page="portrait" data-i18n="nav.portrait">🛡️ 肖像维权</a>
+      <a href="#trade" class="nav-link" data-page="trade" data-i18n="nav.trade">💰 Token交易</a>
+      <a href="#wallet" class="nav-link" data-page="wallet" data-i18n="nav.wallet">👛 钱包</a>
+      <a href="#nodes" class="nav-link" data-page="nodes" data-i18n="nav.nodes">🌐 加速节点</a>
+	      <a href="#skypool" class="nav-link" data-page="skypool" data-i18n="nav.skypool">☁️ 天池Pool</a>
+    </div>
+      <select class="lang-dropdown" onchange="setLang(this.value)">
+        <option value="zh">🇨🇳 中文</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+      </select>
+      <div class="user-points" id="userPoints">0 积分</div>
+      <div class="user-avatar-wrapper" id="avatarWrapper" style="display:none">
+        <button class="user-avatar" id="avatarBtn">👤 <span id="avatarName">用户</span> ▾</button>
+        <div class="avatar-dropdown" id="avatarDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-email" id="dropdownEmail">user@email.com</div>
+            <div class="dropdown-tier" id="dropdownTier">⭐ 免费用户</div>
+          </div>
+          <a href="#wallet" onclick="navigateTo('wallet')">👛 我的钱包</a>
+          <a href="#membership" onclick="navigateTo('membership')">⭐ 会员中心</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" onclick="handleLogout()">🚪 退出登录</a>
+        </div>
+      </div>
+      <button class="btn-accent" id="loginBtn" data-i18n="nav.login">🚀 登录 / 注册</button>
+      <button class="nav-mobile-toggle" id="mobileMenuBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#dashboard" class="mobile-link" data-i18n="nav.dashboard">📊 控制台</a>
+  <a href="#market" class="mobile-link" data-i18n="nav.market">🧠 模型市场</a>
+  <a href="#portrait" class="mobile-link" data-i18n="nav.portrait">🛡️ 肖像维权</a>
+  <a href="#trade" class="mobile-link" data-i18n="nav.trade">💰 Token交易</a>
+  <a href="#wallet" class="mobile-link" data-i18n="nav.wallet">👛 钱包</a>
+  <a href="#nodes" class="mobile-link" data-i18n="nav.nodes">🌐 加速节点</a>
+	  <a href="#skypool" class="mobile-link" data-i18n="nav.skypool">☁️ 天池Pool</a>
+</div>
+<section id="page-dashboard" class="page active">
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="pulse-dot"></span> <span data-i18n="hero.badge">AIX Token Economy v3 · 全平台AI模型一站式接入</span></div>
+
+      <!-- Invite Banner on Homepage -->
+      <div class="hero-invite-banner" onclick="navigateTo('invite')">
+        <div class="hero-invite-icon">🎁</div>
+        <div class="hero-invite-text">
+          <span class="hero-invite-highlight" data-i18n-html="true" data-i18n="hero.invite_banner">邀请好友，每人送 <strong>¥16 代金券</strong></span>
+          <span class="hero-invite-sub" data-i18n="hero.invite_cta">点击立即领取 →</span>
+        </div>
+        <div class="hero-invite-progress">
+          <span class="hero-invite-earned" id="heroInviteEarned">¥0</span>
+          <span data-i18n="hero.invite_earned">已获得</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title" data-i18n-html="true" data-i18n="hero.title"><span class="gradient-text">AI Token</span> 智能交易平台</h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">基于 AIX 经济模型的去中心化 Token 交易市场 · 人脸搜索 · 模型路由 · 一站式 AI 服务</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-value" id="totalModels">286</span><span class="stat-label" data-i18n="hero.models">接入模型</span></div>
+        <div class="hero-stat"><span class="stat-value" id="dailyTokens">12.4B</span><span class="stat-label" data-i18n="hero.daily_tokens">日均Token调用</span></div>
+        <div class="hero-stat"><span class="stat-value" id="totalUsers">286K</span><span class="stat-label" data-i18n="hero.users">注册用户</span></div>
+        <div class="hero-stat"><span class="stat-value" id="uptime">99.99%</span><span class="stat-label" data-i18n="hero.uptime">运行可用率</span></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-accent btn-lg" onclick="handleHeroStart()" data-i18n="hero.start">开始使用 →</button>
+        <button class="btn-glass btn-lg" onclick="navigateTo('market')" data-i18n="hero.browse">浏览模型市场</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section">
+    <h2 class="section-title" data-i18n="feature.title">🚀 平台核心能力</h2>
+    <div class="features-grid">
+      <div class="feature-card glass-card">
+        <div class="feature-icon quantum-icon">🧠</div>
+        <h3 data-i18n="feature.all_models">全模型自动接入</h3>
+        <p data-i18n="feature.all_models_desc">自动接入全网 286+ 大模型，智能级联筛选，一次对接全部可用</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon unified-icon">🔍</div>
+        <h3 data-i18n="feature.face_search">人脸搜索与验证</h3>
+        <p data-i18n="feature.face_search_desc">PimEyes/Google/Facecheck 多引擎人脸搜索，AI训练数据排查，面部商用验证</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon security-icon">💳</div>
+        <h3 data-i18n="feature.payment">双支付端口</h3>
+        <p data-i18n="feature.payment_desc">国际支付（Stripe/PayPal）+ 国内支付（微信/支付宝），全球无障碍交易</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon aix-icon">🎁</div>
+        <h3 data-i18n="feature.invite">邀请奖励系统</h3>
+        <p data-i18n="feature.invite_desc">邀请新人得 16 元代金券（可购Token），会员+交易双模式自由选择</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker-section">
+    <div class="ticker-header">
+      <h2 data-i18n="dashboard.ticker_title">📈 实时 Token 行情</h2>
+      <div class="ticker-controls">
+        <span class="ticker-time" id="tickerTime">--:--:--</span>
+        <span class="ticker-status live" data-i18n="dashboard.live"><span class="pulse-dot"></span>LIVE</span>
+      </div>
+    </div>
+    <div class="ticker-grid" id="tickerGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE: MODEL MARKET ============ -->
+<section id="page-market" class="page">
+  <div class="page-header">
+    <h1 data-i18n="market.title">🧠 模型市场 <span class="badge">286 个模型</span></h1>
+    <p data-i18n="market.subtitle">级联筛选 · 智能路由 · Free-Model-Router 引擎 · 一键接入全平台模型</p>
+  </div>
+  <div class="market-controls">
+    <div class="search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="modelSearch" placeholder="搜索模型名称..." data-i18n-placeholder="market.search" oninput="filterModels()">
+    </div>
+    <div class="filter-group cascade-filters">
+      <select id="providerFilter" onchange="onProviderChange()"><option value="all">全部提供商</option></select>
+      <select id="categoryFilter" onchange="onCategoryChange()"><option value="all">全部类别</option></select>
+      <select id="modelFilter" onchange="filterModels()"><option value="all">全部模型</option></select>
+    </div>
+  </div>
+  <div class="market-grid" id="marketGrid"></div>
+</section>
+
+<!-- ============ PAGE: PORTRAIT RIGHTS (肖像维权) ============ -->
+<section id="page-portrait" class="page">
+  <div class="page-header">
+    <h1 data-i18n="portrait.title">🛡️ 肖像维权 <span class="badge">搜索 · 验证 · 维权</span></h1>
+    <p>多引擎全网搜索 → AI训练数据排查 → 商用侵权验证 → 一键维权</p>
+  </div>
+
+  <!-- Step 1: Upload -->
+  <div class="pr-section">
+    <div class="pr-upload glass-card">
+      <div class="pr-step-badge">步骤 1</div>
+      <h3>📸 上传肖像照片</h3>
+      <p>支持 JPG/PNG · 图片不会保存到服务器 · 全程加密处理</p>
+      <div class="pr-upload-area" id="prUploadArea">
+        <div class="pr-upload-icon">🖼️</div>
+        <p>拖拽或点击上传</p>
+        <input type="file" id="prFileInput" accept="image/*" hidden>
+        <button class="btn-accent" onclick="document.getElementById('prFileInput').click()">选择照片</button>
+      </div>
+      <div class="pr-preview" id="prPreview" style="display:none">
+        <img id="prPreviewImg" alt="预览">
+        <button class="btn-ghost" onclick="clearPrUpload()">✕ 重新选择</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Search Options -->
+    <div class="pr-options glass-card">
+      <div class="pr-step-badge">步骤 2</div>
+      <h3>🔍 选择搜索范围</h3>
+      <div class="pr-option-grid">
+        <label class="pr-opt"><input type="checkbox" checked> 🌐 AI生成内容（Midjourney/DALL·E/SD）</label>
+        <label class="pr-opt"><input type="checkbox" checked> 🕸️ 全网人脸搜索</label>
+        <label class="pr-opt"><input type="checkbox" checked> 🎮 虚拟主播/VTuber</label>
+        <label class="pr-opt"><input type="checkbox" checked> 📺 商业广告/宣传片</label>
+        <label class="pr-opt"><input type="checkbox" checked> 🖼️ NFT/数字藏品</label>
+        <label class="pr-opt"><input type="checkbox" checked> 📚 AI训练数据集</label>
+      </div>
+      <h3 style="margin-top:16px">🔎 搜索引擎</h3>
+      <div class="pr-engine-grid">
+        <label class="pr-engine"><input type="checkbox" checked> 🔵 PimEyes</label>
+        <label class="pr-engine"><input type="checkbox" checked> 🟠 HaveIBeenTrained</label>
+        <label class="pr-engine"><input type="checkbox"> 🟢 Google 图片</label>
+        <label class="pr-engine"><input type="checkbox" checked> 🟣 Facecheck.id</label>
+      </div>
+      <button class="btn-accent btn-full" onclick="startPortraitSearch()" style="margin-top:16px">
+        🚀 开始全网搜索 + 侵权验证
+      </button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="pr-results" id="prResults" style="display:none">
+    <div class="pr-result-header">
+      <h3>📊 肖像维权报告</h3>
+      <div class="pr-stats">
+        <div class="pr-stat"><span class="pr-stat-value" id="prTotal">0</span><span>扫描总数</span></div>
+        <div class="pr-stat"><span class="pr-stat-value" id="prMatches">0</span><span>匹配结果</span></div>
+        <div class="pr-stat"><span class="pr-stat-value" id="prRisk">0%</span><span>侵权风险</span></div>
+      </div>
+    </div>
+    <div class="pr-content">
+      <div class="pr-search-results">
+        <h4>🔍 搜索匹配</h4>
+        <div class="pr-grid" id="prResultsGrid"></div>
+      </div>
+      <div class="pr-violation-results">
+        <h4>⚠️ 侵权检测</h4>
+        <div class="pr-violation-list" id="prViolationList"></div>
+        <div class="pr-violation-actions">
+          <button class="btn-accent" onclick="showToast('📄 维权报告已生成，建议立即联系侵权方要求下架','success')">
+            ⚖️ 生成维权函
+          </button>
+          <button class="btn-primary">
+            🛡️ 开启全天监控
+          </button>
+          <button class="btn-glass" onclick="showToast('📄 报告已下载','success')">
+            📄 下载报告
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: TOKEN TRADING ============ -->
+<section id="page-trade" class="page">
+  <div class="page-header">
+    <h1 data-i18n="trade.title">💰 Token 交易 <span class="badge">AIX 经济模型</span></h1>
+    <p>买卖 Token · 国际/USDT支付 · 国内/法币支付 · 极速到账</p>
+  </div>
+  <div class="trade-container">
+    <div class="trade-chart glass-card">
+      <div class="chart-header">
+        <div class="chart-tabs">
+          <button class="chart-tab active" onclick="setChartRange('1D')">1D</button>
+          <button class="chart-tab" onclick="setChartRange('1W')">1W</button>
+          <button class="chart-tab" onclick="setChartRange('1M')">1M</button>
+          <button class="chart-tab" onclick="setChartRange('1Y')">1Y</button>
+        </div>
+        <div class="chart-price">
+          <span class="price-value" id="aixPrice">$0.2847</span>
+          <span class="price-change positive">+12.47%</span>
+        </div>
+      </div>
+      <div class="chart-container"><canvas id="priceChart"></canvas></div>
+    </div>
+    <div class="trade-panel glass-card">
+      <div class="trade-type-toggle">
+        <button class="trade-type-btn active" id="buyBtn" onclick="setTradeType('buy')">买入</button>
+        <button class="trade-type-btn" id="sellBtn" onclick="setTradeType('sell')">卖出</button>
+      </div>
+      <div class="trade-form">
+        <div class="form-group">
+          <label>金额</label>
+          <div class="input-group">
+            <input type="number" id="tradeAmount" value="100" min="0" step="10">
+            <span class="input-suffix">USDT</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>获得 Token</label>
+          <div class="input-group">
+            <input type="text" id="tradeOutput" value="351.24" readonly>
+            <span class="input-suffix">AIX</span>
+          </div>
+        </div>
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+          <h4>⚡ 支付方式 <span class="badge" style="font-size:10px">区块链支付已接入</span></h4>
+          <div class="payment-grid">
+            <label class="payment-option active" onclick="selectPayment('crypto')">
+              <input type="radio" name="payment" value="crypto" checked hidden>
+              <span class="payment-icon">⛓️</span>
+              <span class="payment-name">区块链支付</span>
+              <span class="payment-tag">USDT/ETH/BTC</span>
+            </label>
+            <label class="payment-option" onclick="selectPayment('stripe')">
+              <input type="radio" name="payment" value="stripe" hidden>
+              <span class="payment-icon">💳</span>
+              <span class="payment-name">国际卡</span>
+              <span class="payment-tag">Stripe</span>
+            </label>
+            <label class="payment-option" onclick="selectPayment('alipay')">
+              <input type="radio" name="payment" value="alipay" hidden>
+              <span class="payment-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#1677FF"><path d="M16.076,13.732c0.862-1.494,1.55-3.196,2.003-5.045h-4.731V6.988h5.795V6.04h-5.795V3.207h-2.365c-0.415,0-0.415,0.408-0.415,0.408V6.04H4.707v0.948h5.861v1.699H5.729v0.948h9.386c-0.343,1.18-0.805,2.288-1.352,3.294c-3.045-1.002-6.295-1.814-8.337-1.314c-1.305,0.321-2.146,0.893-2.641,1.493c-2.267,2.751-0.641,6.929,4.147,6.929c2.831,0,5.559-1.574,7.673-4.168C17.758,17.381,24,19.976,24,19.976v0.157c0,2.117-1.719,3.833-3.843,3.833H3.845C1.72,23.966,0,22.249,0,20.132V3.868C0,1.75,1.72,0.034,3.845,0.034h16.312C22.281,0.034,24,1.75,24,3.868v12.409c0,0-0.784-0.062-4.24-1.216C18.8,14.74,17.511,14.25,16.076,13.732z M5.834,13.034c-0.6,0.059-1.725,0.324-2.341,0.866c-1.845,1.604-0.741,4.537,2.993,4.537c2.17,0,4.339-1.384,6.042-3.599C10.104,13.659,8.052,12.816,5.834,13.034z"/></svg>
+              </span>
+              <span class="payment-name">支付宝</span>
+              <span class="payment-tag">Alipay</span>
+            </label>
+            <label class="payment-option" onclick="selectPayment('wechat')">
+              <input type="radio" name="payment" value="wechat" hidden>
+              <span class="payment-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#07C160"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045.246.246 0 00.242-.245c0-.06-.024-.12-.04-.178l-.325-1.233a.49.49 0 01.178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122z"/></svg>
+              </span>
+              <span class="payment-name">微信支付</span>
+              <span class="payment-tag">WeChat</span>
+            </label>
+          </div>
+        </div>
+        <div class="trade-info">
+          <div class="info-row"><span>价格</span><span id="currentPrice">0.2847 USDT</span></div>
+          <div class="info-row"><span>滑点</span><span>0.5%</span></div>
+          <div class="info-row"><span>区块链网络</span><span>Ethereum / BSC</span></div>
+          <div class="info-row"><span>Gas 费</span><span>≈ 0.001 ETH</span></div>
+          <div class="info-row"><span>链上确认</span><span>≈ 12s</span></div>
+          <div class="info-row"><span>回购销毁</span><span class="positive">已激活 ✓</span></div>
+        </div>
+        <button class="btn-accent btn-full" onclick="executeTrade()">✅ 确认交易</button>
+      </div>
+    </div>
+  </div>
+  <div class="economy-section">
+    <h2 class="section-title">📊 AIX Token 经济模型</h2>
+    <div class="economy-grid">
+      <div class="economy-card glass-card"><div class="economy-value">1,000,000,000</div><div class="economy-label">总供应量</div></div>
+      <div class="economy-card glass-card"><div class="economy-value">40%</div><div class="economy-label">社区激励池</div></div>
+      <div class="economy-card glass-card"><div class="economy-value">20%</div><div class="economy-label">收入回购销毁</div></div>
+      <div class="economy-card glass-card"><div class="economy-value">286,284</div><div class="economy-label">持有地址</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: WALLET (统一端口) ============ -->
+<section id="page-wallet" class="page">
+  <div class="page-header">
+    <h1 data-i18n="wallet.title">👛 我的钱包</h1>
+    <p>资产管理 · 钱包连接 · 充提交易 · 支付绑定 · API 管理</p>
+  </div>
+
+  <!-- Wallet Connection (unified entry) -->
+  <div class="wallet-connect-section glass-card" id="walletConnectSection">
+    <div class="wallet-connect-content">
+      <div class="wallet-connect-icon">⛓️</div>
+      <div class="wallet-connect-text">
+        <h3>连接你的钱包以开始交易</h3>
+        <p>支持 MetaMask · WalletConnect · OKX Wallet · Rabby · 以及更多</p>
+      </div>
+      <div class="wallet-connect-actions">
+        <button class="btn-accent btn-lg" id="walletConnectBtn" onclick="connectWallet()">
+          🔗 连接钱包
+        </button>
+        <button class="btn-glass btn-lg" onclick="showToast('📱 请使用手机钱包扫码','info')">
+          📱 扫码连接
+        </button>
+      </div>
+    </div>
+    <!-- Wallet Network Info -->
+    <div class="wallet-networks">
+      <span class="network-badge active">🟢 Ethereum</span>
+      <span class="network-badge">BSC</span>
+      <span class="network-badge">Polygon</span>
+      <span class="network-badge">Arbitrum</span>
+      <span class="network-badge">Optimism</span>
+    </div>
+    <!-- Connected State (hidden by default) -->
+    <div class="wallet-connected" id="walletConnected" style="display:none">
+      <div class="connected-row">
+        <span class="connected-icon">✅</span>
+        <span class="connected-addr" id="connectedAddr">0x742d...44e</span>
+        <span class="connected-bal" id="connectedBal">12.45 ETH</span>
+        <span class="connected-network">Ethereum Mainnet</span>
+        <button class="btn-ghost" onclick="disconnectWallet()">断开</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wallet-overview">
+    <div class="wallet-balance glass-card">
+      <div class="balance-header">
+        <span>总资产</span>
+        <div class="balance-actions-top">
+          <span class="balance-address" id="walletAddress">0x...0000</span>
+          <span class="membership-badge" id="memberBadge">免费用户</span>
+        </div>
+      </div>
+      <div class="balance-amount" id="totalBalance">$0.00</div>
+      <div class="balance-detail">
+        <span>可用: <strong id="availableBalance">$0.00</strong></span>
+        <span>冻结: <strong id="frozenBalance">$0.00</strong></span>
+        <span>积分: <strong id="displayPoints">0</strong></span>
+      </div>
+      <div class="balance-actions">
+        <button class="btn-accent" onclick="navigateTo('trade')">💰 购买 Token</button>
+        <button class="btn-primary" onclick="showWithdrawModal()">💸 提现</button>
+        <button class="btn-glass" onclick="showDepositModal()">📥 充值</button>
+      </div>
+    </div>
+    <div class="wallet-assets glass-card">
+      <h3>💎 资产列表</h3>
+      <div class="asset-list" id="assetList"></div>
+    </div>
+  </div>
+  <div class="wallet-api-section">
+    <div class="glass-card api-key-card">
+      <h3>🔑 API 提供商配置</h3>
+      <p>配置任意 OpenAI 兼容 API，自动接入所有模型</p>
+      <div class="api-provider-row">
+        <select id="apiProvider" onchange="onApiProviderChange()" class="api-provider-select">
+          <option value="skypool">☁️ Skypool（天池）</option>
+          <option value="openrouter">🔄 OpenRouter</option>
+          <option value="openai">⚡ OpenAI</option>
+          <option value="groq">🔮 Groq（免费）</option>
+          <option value="custom">⚙️ 自定义</option>
+        </select>
+        <button class="btn-ghost" onclick="testApiConnection()" id="testApiBtn" title="测试连接">🔄 测试</button>
+      </div>
+      <div class="api-endpoint-field">
+        <label>API Endpoint</label>
+        <input type="text" id="apiEndpoint" value="https://a.skypool.xyz/v1/chat/completions" oninput="saveApiKey()" placeholder="https://api.openai.com/v1/chat/completions">
+      </div>
+      <div class="api-key-display">
+        <input type="password" value="aix-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" id="apiKeyDisplay" onclick="toggleApiKeyVisibility()" oninput="saveApiKey()" placeholder="输入你的 API Key">
+        <button class="btn-ghost" onclick="copyApiKey()">📋</button>
+      </div>
+      <div class="api-usage">
+        <h4>今日API用量</h4>
+        <div class="usage-bar"><div class="usage-fill" style="width:34%"></div></div>
+        <span class="usage-text">34,284 / 100,000 Token</span>
+      </div>
+    </div>
+    <div class="glass-card">
+      <h3>💳 绑定支付方式</h3>
+      <div class="payment-bound">
+        <div class="payment-item">
+          <span>⛓️ 区块链 (USDT/ETH/BSC)</span>
+          <span class="badge green">已绑定</span>
+        </div>
+        <div class="payment-item">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="#1677FF" style="vertical-align:middle;margin-right:4px"><path d="M16.076,13.732c0.862-1.494,1.55-3.196,2.003-5.045h-4.731V6.988h5.795V6.04h-5.795V3.207h-2.365c-0.415,0-0.415,0.408-0.415,0.408V6.04H4.707v0.948h5.861v1.699H5.729v0.948h9.386c-0.343,1.18-0.805,2.288-1.352,3.294c-3.045-1.002-6.295-1.814-8.337-1.314c-1.305,0.321-2.146,0.893-2.641,1.493c-2.267,2.751-0.641,6.929,4.147,6.929c2.831,0,5.559-1.574,7.673-4.168C17.758,17.381,24,19.976,24,19.976v0.157c0,2.117-1.719,3.833-3.843,3.833H3.845C1.72,23.966,0,22.249,0,20.132V3.868C0,1.75,1.72,0.034,3.845,0.034h16.312C22.281,0.034,24,1.75,24,3.868v12.409c0,0-0.784-0.062-4.24-1.216C18.8,14.74,17.511,14.25,16.076,13.732z M5.834,13.034c-0.6,0.059-1.725,0.324-2.341,0.866c-1.845,1.604-0.741,4.537,2.993,4.537c2.17,0,4.339-1.384,6.042-3.599C10.104,13.659,8.052,12.816,5.834,13.034z"/></svg> 支付宝</span>
+          <span class="badge green">已绑定</span>
+        </div>
+        <div class="payment-item">
+          <span><svg viewBox="0 0 24 24" width="16" height="16" fill="#07C160" style="vertical-align:middle;margin-right:4px"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045.246.246 0 00.242-.245c0-.06-.024-.12-.04-.178l-.325-1.233a.49.49 0 01.178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122z"/></svg> 微信支付</span>
+          <span class="badge">未绑定</span>
+        </div>
+        <div class="payment-item"><span>💳 Stripe (国际卡)</span><span class="badge green">已绑定</span></div>
+      </div>
+      <button class="btn-primary btn-full" style="margin-top:12px">管理支付方式</button>
+    </div>
+  </div>
+  <div class="wallet-tx-section">
+    <div class="glass-card transaction-card">
+      <h3>📋 交易记录</h3>
+      <div class="transaction-list" id="transactionList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: MEMBERSHIP ============ -->
+<section id="page-membership" class="page">
+  <div class="page-header">
+    <h1 data-i18n="member.title">⭐ 会员体系</h1>
+    <p>免费 + 会员双模式 · 注册即送 1000 积分</p>
+  </div>
+  <div class="member-plans">
+    <div class="plan-card glass-card free" onclick="selectPlan('free')">
+      <div class="plan-badge current">当前</div>
+      <div class="plan-name">🆓 免费版</div>
+      <div class="plan-price">¥0 <span>/ 月</span></div>
+      <ul class="plan-features">
+        <li>✅ 注册即送 1000 积分</li>
+        <li>✅ 基础模型调用 (20个)</li>
+        <li>✅ 人脸搜索 5次/月</li>
+        <li>✅ 人脸验证基础版</li>
+        <li>✅ 邀请奖励 16元/人</li>
+        <li>❌ 高级模型</li>
+        <li>❌ API 优先队列</li>
+        <li>❌ 全天商用监控</li>
+      </ul>
+      <button class="btn-glass btn-full">当前方案</button>
+    </div>
+    <div class="plan-card glass-card premium featured" onclick="selectPlan('premium')">
+      <div class="plan-badge popular">🔥 最受欢迎</div>
+      <div class="plan-name">⭐ 专业版</div>
+      <div class="plan-price">¥99 <span>/ 月</span></div>
+      <ul class="plan-features">
+        <li>✅ 含免费版所有权益</li>
+        <li>✅ 全量 286+ 模型接入</li>
+        <li>✅ 无限人脸搜索</li>
+        <li>✅ 人脸验证高级版 + API</li>
+        <li>✅ API 优先队列</li>
+        <li>✅ 全天商用监控</li>
+        <li>✅ 优先客服支持</li>
+        <li>✅ 赠送 5000 积分/月</li>
+      </ul>
+      <button class="btn-accent btn-full" onclick="upgradeMembership()">🚀 立即升级</button>
+    </div>
+    <div class="plan-card glass-card enterprise" onclick="selectPlan('enterprise')">
+      <div class="plan-name">🏢 企业版</div>
+      <div class="plan-price">¥499 <span>/ 月</span></div>
+      <ul class="plan-features">
+        <li>✅ 含专业版所有权益</li>
+        <li>✅ 无限 API 调用</li>
+        <li>✅ 专属模型部署</li>
+        <li>✅ 私有 API 专线</li>
+        <li>✅ SLA 保障 99.99%</li>
+        <li>✅ 专属客户经理</li>
+        <li>✅ 定制化模型训练</li>
+        <li>✅ 发票支持</li>
+      </ul>
+      <button class="btn-primary btn-full">联系商务</button>
+    </div>
+  </div>
+  <div class="member-benefits glass-card">
+    <h3>🎯 积分获取方式</h3>
+    <div class="benefits-grid">
+      <div class="benefit-item">📝 注册赠送 <strong>1000</strong> 积分</div>
+      <div class="benefit-item">🎉 每日签到 <strong>+10</strong> 积分</div>
+      <div class="benefit-item">👥 邀请好友 <strong>+500</strong> 积分/人</div>
+      <div class="benefit-item">💬 模型评价 <strong>+50</strong> 积分/条</div>
+      <div class="benefit-item">📊 每日任务 <strong>+100</strong> 积分</div>
+      <div class="benefit-item">⭐ 会员月赠 <strong>+5000</strong> 积分</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE: INVITE (Horizontal Scroll) ============ -->
+<section id="page-invite" class="page">
+  <div class="invite-container">
+
+    <!-- Stats Bar -->
+    <div class="invite-stats-bar glass-card">
+      <div class="invite-stat-item">
+        <span class="invite-stat-icon">👥</span>
+        <div>
+          <span class="invite-stat-num" id="inviteCount">0</span>
+          <span class="invite-stat-label" data-i18n="invite.invited">已邀请</span>
+        </div>
+      </div>
+      <div class="invite-stat-divider"></div>
+      <div class="invite-stat-item">
+        <span class="invite-stat-icon">💰</span>
+        <div>
+          <span class="invite-stat-num" id="inviteEarnings">¥0</span>
+          <span class="invite-stat-label" data-i18n="invite.earned">已获得</span>
+        </div>
+      </div>
+      <div class="invite-stat-divider"></div>
+      <div class="invite-stat-item">
+        <span class="invite-stat-icon">🎯</span>
+        <div>
+          <span class="invite-stat-num" id="inviteTarget">再邀 1 人</span>
+          <span class="invite-stat-label">即可再得 ¥16</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Invite Code -->
+    <div class="invite-code-section glass-card">
+      <div class="invite-code-label" data-i18n="invite.your_code">👤 我的邀请码</div>
+      <div class="invite-code-display">
+        <span class="invite-code-text" id="inviteCodeDisplay">AIX-XXXX-XXXX</span>
+        <button class="btn-accent btn-sm" onclick="copyInviteCode()">📋 复制</button>
+      </div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="invite-qr-section glass-card">
+      <div class="invite-qr-label" data-i18n="invite.qr_title">📱 扫码分享</div>
+      <div class="invite-qr-wrapper">
+        <img id="inviteQRCode" src="" alt="QR Code" class="invite-qr-img">
+      </div>
+      <p class="invite-qr-hint" data-i18n="invite.qr_hint">扫描二维码打开邀请页面</p>
+    </div>
+
+    <!-- Share Link -->
+    <div class="invite-link-section glass-card">
+      <div class="invite-link-label" data-i18n="invite.link_title">🔗 邀请链接</div>
+      <div class="invite-link-box">
+        <input type="text" id="inviteLink" value="https://aix.token/r/your-invite-code" readonly>
+        <button class="btn-accent" onclick="copyInviteLink()">📋 复制</button>
+      </div>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="invite-share-section">
+      <div class="invite-share-title" data-i18n="invite.share_title">📤 分享到</div>
+      <div class="invite-share-grid">
+        <button class="invite-share-btn" onclick="shareInvite('miniprogram')">
+          <div class="invite-share-icon mini-program">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#07C160"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.11.01-.22.02-.33.67 2.3 3.08 4.03 5.88 4.03.88 0 1.72-.18 2.48-.5-.1.67-.38 1.28-.78 1.79l-1.6 1.94zM12 18c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm1-2.65c.28-.37.47-.8.55-1.27.15-.06.3-.12.45-.19.37.94 1.1 1.7 2.02 2.11-.32.24-.68.44-1.07.58-.66-.4-1.2-1.02-1.45-1.77.04-.03.08-.06.12-.09.08.31.19.6.34.88l.04-.25zm4.87-1.59c-.22 1.3-1.28 2.34-2.55 2.66.38.19.8.3 1.24.3 1.65 0 3-1.35 3-3 0-.06-.01-.12-.01-.18-.49.15-1.02.22-1.57.22-.37 0-.73-.03-1.09-.08l.22.33c.15.23.28.47.39.73l.37.02z"/></svg>
+          </div>
+          <span>小程序</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('wechat')">
+          <div class="invite-share-icon wechat">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#07C160"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.045.246.246 0 00.242-.245c0-.06-.024-.12-.04-.178l-.325-1.233a.49.49 0 01.178-.554C23.028 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122z"/></svg>
+          </div>
+          <span>微信</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('moments')">
+          <div class="invite-share-icon moments">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#07C160"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm5.5-8c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z"/></svg>
+          </div>
+          <span>朋友圈</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('weibo')">
+          <div class="invite-share-icon weibo">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#E6162D"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.739 5.443zm-1.2-8.993c-3.524.348-5.986 2.568-5.78 4.458.205 1.892 3.001 3.124 6.522 2.776 3.517-.348 5.986-2.568 5.78-4.458-.206-1.893-3.001-3.125-6.522-2.777zm1.392 5.576c-1.403.36-2.686-.073-2.86-.97-.175-.894.846-1.556 2.245-1.915 1.396-.36 2.674.07 2.85.966.175.898-.852 1.564-2.235 1.919zm1.25-2.902c-.433.112-.82.04-.886-.156-.064-.194.24-.451.676-.563.43-.112.813-.043.877.153.064.196-.236.455-.667.566zM18.186.034c.192.094.264.256.162.366-.1.113-.33.129-.521.038-.192-.09-.27-.254-.163-.367.104-.112.333-.13.522-.037zm3.007 1.326c.227.122.346.331.268.47-.08.138-.326.157-.556.035-.228-.118-.348-.33-.266-.467.08-.137.324-.16.554-.038zm-1.894-.6c.242.11.369.297.285.418-.084.12-.332.131-.576.019-.244-.112-.373-.298-.287-.418.085-.119.334-.13.578-.019zm2.688 2.02c.25.152.37.384.271.518-.098.133-.378.115-.626-.036-.248-.153-.37-.386-.27-.52.098-.132.375-.114.625.037zm-1.086.975c.337.187.504.475.374.645-.13.167-.514.146-.85-.044-.336-.187-.504-.476-.372-.643.13-.17.512-.146.848.042z"/></svg>
+          </div>
+          <span>微博</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('twitter')">
+          <div class="invite-share-icon twitter">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#1DA1F2"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+          <span>Twitter</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('telegram')">
+          <div class="invite-share-icon telegram">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#0088cc"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </div>
+          <span>Telegram</span>
+        </button>
+        <button class="invite-share-btn" onclick="shareInvite('whatsapp')">
+          <div class="invite-share-icon whatsapp">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <span>WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="invite-rules glass-card">
+      <div class="invite-rules-title" data-i18n="invite.rules_title">📋 规则说明</div>
+      <div class="invite-rules-list">
+        <div class="invite-rule-item">
+          <span>💰</span>
+          <span data-i18n="invite.rule1">邀请好友注册，双方各得 <strong>¥16 代金券</strong></span>
+        </div>
+        <div class="invite-rule-item">
+          <span>📈</span>
+          <span data-i18n="invite.rule2">代金券可购买 Token，交易收益可提现</span>
+        </div>
+        <div class="invite-rule-item">
+          <span>👥</span>
+          <span data-i18n="invite.rule3">多邀多得，上不封顶，邀请越多奖励越多</span>
+        </div>
+        <div class="invite-rule-item">
+          <span>🎯</span>
+          <span data-i18n="invite.rule4">被邀请人额外获赠 <strong>100 积分</strong> 及全平台模型接入</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PAGE: NODES (API Provider Nodes) ============ -->
+<section id="page-nodes" class="page">
+  <div class="page-header">
+    <h1>🔌 API 提供商节点</h1>
+    <p>填入你的 API Key 连接真实模型 · 支持 OpenAI / OpenRouter / Anthropic / Groq 等</p>
+  </div>
+
+  <!-- Connection Status -->
+  <div class="nodes-controls">
+    <div class="nodes-auto-toggle glass-card">
+      <div class="nodes-toggle-info">
+        <span class="nodes-toggle-icon">⚡</span>
+        <div>
+          <strong>全局状态</strong>
+          <span>连接后自动同步 API Key 和 Endpoint 到其他页面</span>
+        </div>
+      </div>
+      <label class="nodes-switch">
+        <input type="checkbox" id="nodesAutoRoute" onchange="toggleAutoRoute()">
+        <span class="nodes-slider"></span>
+      </label>
+    </div>
+    <div class="nodes-global-status glass-card">
+      <div class="nodes-status-dot off" id="nodesGlobalDot"></div>
+      <div>
+        <div class="nodes-status-label">连接状态: <strong id="nodesGlobalStatus">未连接</strong></div>
+        <div class="nodes-status-detail">当前节点: <span id="nodesCurrentNode">无</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Provider Grid -->
+  <div class="nodes-grid" id="nodesGrid"></div>
+</section>
+
+<!-- ============ PAGE: SKYPOOL (天池Pool) ============ -->
+<section id="page-skypool" class="page">
+  <div class="page-header">
+    <h1 data-i18n="skypool.title">☁️ 天池Pool <span class="badge">Token 经济体 · 80.4K TPS</span></h1>
+    <p data-i18n="skypool.subtitle">Provider 网络 · OpenAI 兼容 API · 实时推理路由 · 算力交易市场</p>
+  </div>
+
+  <!-- Stats Overview -->
+  <div class="skypool-stats-row">
+    <div class="skypool-stat-card glass-card">
+      <div class="skypool-stat-icon">⚡</div>
+      <div class="skypool-stat-value">80.4K</div>
+      <div class="skypool-stat-label">TPS 峰值</div>
+    </div>
+    <div class="skypool-stat-card glass-card">
+      <div class="skypool-stat-icon">🖥️</div>
+      <div class="skypool-stat-value" id="skypoolProviders">336</div>
+      <div class="skypool-stat-label">活跃 Provider</div>
+    </div>
+    <div class="skypool-stat-card glass-card">
+      <div class="skypool-stat-icon">🧠</div>
+      <div class="skypool-stat-value">12</div>
+      <div class="skypool-stat-label">可用模型</div>
+    </div>
+    <div class="skypool-stat-card glass-card">
+      <div class="skypool-stat-icon">🌐</div>
+      <div class="skypool-stat-value">99.9%</div>
+      <div class="skypool-stat-label">运行可用率</div>
+    </div>
+  </div>
+
+  <!-- Model Explorer -->
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2>🧠 模型列表</h2>
+      <div class="skypool-search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="skypoolModelSearch" placeholder="搜索模型..." data-i18n-placeholder="skypool.search" oninput="filterSkypoolModels()">
+      </div>
+    </div>
+    <div class="skypool-model-grid" id="skypoolModelGrid">
+      <!-- JS dynamic render -->
+    </div>
+  </div>
+
+  <!-- Role Toggle: Consumer / Provider -->
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2>🔌 API 接入</h2>
+      <span class="skypool-role-badge">OpenAI 兼容</span>
+    </div>
+    <div class="skypool-role-tabs">
+      <button class="skypool-role-tab active" onclick="switchSkypoolRole('consumer')" id="skypoolRoleConsumer">💳 Consumer (调用方)</button>
+      <button class="skypool-role-tab" onclick="switchSkypoolRole('provider')" id="skypoolRoleProvider">🖥️ Provider (算力方)</button>
+    </div>
+    <div class="skypool-api-section" id="skypoolConsumerPanel">
+      <div class="skypool-api-endpoint">
+        <div class="skypool-endpoint-label">API Endpoint</div>
+        <div class="skypool-endpoint-value"><code id="skypoolEndpointDisplay">https://a.skypool.xyz/v1/chat/completions</code></div>
+      </div>
+      <div class="skypool-api-endpoint">
+        <div class="skypool-endpoint-label">API Key</div>
+        <div class="skypool-endpoint-value"><code id="skypoolApiKeyDisplay">sk-aix-xxxxxxxxxxxx</code></div>
+      </div>
+      <button class="btn-accent btn-sm" onclick="copySkypoolApiKey()">📋 复制 Key</button>
+      <div class="skypool-code-block glass-card">
+        <div class="skypool-code-header">CURL 示例</div>
+        <pre id="skypoolCurlExample"><code>curl https://a.skypool.xyz/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-aix-xxxxxxxxxxxx" \
+  -d '{
+    "model": "deepseek-v3",
+    "messages": [{"role": "user", "content": "Hello!"}],
+    "temperature": 0.7
+  }'</code></pre>
+      </div>
+    </div>
+    <div class="skypool-api-section" id="skypoolProviderPanel" style="display:none">
+      <p class="skypool-provider-desc">提供算力资源，获得 Token 奖励。支持 GPU / CPU 节点接入。</p>
+      <div class="skypool-provider-stats">
+        <div class="skypool-provider-stat">
+          <span class="skypool-provider-stat-value">¥0.12</span>
+          <span class="skypool-provider-stat-label">每百万 Token 收益</span>
+        </div>
+        <div class="skypool-provider-stat">
+          <span class="skypool-provider-stat-value">≤50ms</span>
+          <span class="skypool-provider-stat-label">平均延迟</span>
+        </div>
+        <div class="skypool-provider-stat">
+          <span class="skypool-provider-stat-value">自动</span>
+          <span class="skypool-provider-stat-label">任务分配</span>
+        </div>
+      </div>
+      <button class="btn-accent" onclick="showToast('🖥️ Provider 节点注册链接已生成','success')">🚀 注册为 Provider</button>
+    </div>
+  </div>
+
+  <!-- Chat Playground -->
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2>💬 API Playground</h2>
+      <span class="skypool-role-badge">OpenAI 兼容</span>
+    </div>
+    <div class="skypool-playground glass-card">
+      <div class="sp-left">
+        <div class="sp-chat" id="spChatMessages">
+          <div class="sp-msg sp-assistant">
+            <div class="sp-msg-avatar">🤖</div>
+            <div class="sp-msg-content">
+              <div class="sp-msg-name">Skypool AI</div>
+              <div class="sp-msg-text">您好！我是天池Pool API 助手。选择模型并输入消息开始测试。</div>
+            </div>
+          </div>
+        </div>
+        <div class="sp-input-row">
+          <select id="spModelSelect" class="sp-model-select">
+            <option value="deepseek-v3">DeepSeek-V3</option>
+            <option value="qwen3-30b">Qwen3-30B</option>
+            <option value="kimi-k2.6">Kimi K2.6</option>
+            <option value="glm-4-plus">GLM-4-Plus</option>
+          </select>
+          <input type="text" id="spChatInput" placeholder="输入消息..." class="sp-input" onkeydown="if(event.key==='Enter') spSendMessage()">
+          <button class="btn-accent" onclick="spSendMessage()" id="spSendBtn">发送</button>
+        </div>
+      </div>
+      <div class="sp-right">
+        <div class="sp-info-header">
+          <span>📄 API 请求信息</span>
+          <button class="btn-ghost" onclick="spCopyCurl()" style="width:auto;padding:4px 10px;font-size:12px">📋 复制 curl</button>
+        </div>
+        <div class="sp-curl-box" id="spCurlBox">
+          <pre><code id="spCurlCode">// 配置 API 后发送消息，将在此显示 cURL 命令</code></pre>
+        </div>
+        <div class="sp-response-header">
+          <span>📥 响应结果</span>
+        </div>
+        <div class="sp-response-box" id="spResponseBox">
+          <pre><code id="spResponseCode">// 发送消息后将在此显示响应</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2 data-i18n="skypool.network">📊 网络状态</h2>
+      <span class="skypool-live-badge"><span class="pulse-dot"></span> LIVE</span>
+    </div>
+    <div class="skypool-network-grid">
+      <div class="skypool-network-item glass-card">
+        <div class="skypool-network-item-header">网络负载</div>
+        <div class="skypool-network-item-value">67%</div>
+        <div class="skypool-network-bar"><div class="skypool-network-bar-fill" style="width:67%"></div></div>
+      </div>
+      <div class="skypool-network-item glass-card">
+        <div class="skypool-network-item-header">今日请求</div>
+        <div class="skypool-network-item-value">1.24B</div>
+        <div class="skypool-network-item-sub">+12.3% vs 昨日</div>
+      </div>
+      <div class="skypool-network-item glass-card">
+        <div class="skypool-network-item-header">活跃 Provider</div>
+        <div class="skypool-network-item-value" id="skypoolActiveProviders">312</div>
+        <div class="skypool-network-item-sub">24 个离线</div>
+      </div>
+      <div class="skypool-network-item glass-card">
+        <div class="skypool-network-item-header">平均响应</div>
+        <div class="skypool-network-item-value">1.8s</div>
+        <div class="skypool-network-item-sub">P99 3.2s</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2>🏆 Provider 排行榜</h2>
+    </div>
+    <div class="skypool-leaderboard glass-card">
+      <div class="skypool-rank-row skypool-rank-header">
+        <span>排名</span>
+        <span>Provider</span>
+        <span>算力</span>
+        <span>收益</span>
+        <span>在线率</span>
+      </div>
+      <div class="skypool-rank-row">
+        <span class="skypool-rank-num gold">🥇</span>
+        <span><span class="skypool-rank-name">NovaCloud</span><span class="skypool-rank-tag">企业</span></span>
+        <span>45.6 TFLOPS</span>
+        <span class="skypool-rank-earn">¥12,480</span>
+        <span>99.97%</span>
+      </div>
+      <div class="skypool-rank-row">
+        <span class="skypool-rank-num silver">🥈</span>
+        <span><span class="skypool-rank-name">DeepInfra</span><span class="skypool-rank-tag">企业</span></span>
+        <span>38.2 TFLOPS</span>
+        <span class="skypool-rank-earn">¥9,260</span>
+        <span>99.92%</span>
+      </div>
+      <div class="skypool-rank-row">
+        <span class="skypool-rank-num bronze">🥉</span>
+        <span><span class="skypool-rank-name">TensorWave</span><span class="skypool-rank-tag">企业</span></span>
+        <span>31.8 TFLOPS</span>
+        <span class="skypool-rank-earn">¥7,150</span>
+        <span>99.88%</span>
+      </div>
+      <div class="skypool-rank-row">
+        <span class="skypool-rank-num">4</span>
+        <span><span class="skypool-rank-name">PixelNode</span><span class="skypool-rank-tag">个人</span></span>
+        <span>12.4 TFLOPS</span>
+        <span class="skypool-rank-earn">¥2,890</span>
+        <span>98.45%</span>
+      </div>
+      <div class="skypool-rank-row">
+        <span class="skypool-rank-num">5</span>
+        <span><span class="skypool-rank-name">Aethir</span><span class="skypool-rank-tag">去中心化</span></span>
+        <span>9.8 TFLOPS</span>
+        <span class="skypool-rank-earn">¥1,920</span>
+        <span>97.33%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Docs Section -->
+  <div class="skypool-section">
+    <div class="skypool-section-header">
+      <h2>📖 开发者文档</h2>
+    </div>
+    <div class="skypool-docs-grid">
+      <a class="skypool-doc-card glass-card" href="https://skypool.xyz/docs" target="_blank" onclick="showToast('📄 打开天池Pool官方文档','success')">
+        <div class="skypool-doc-icon">🚀</div>
+        <div class="skypool-doc-title">快速入门</div>
+        <div class="skypool-doc-desc">5 分钟接入天池Pool API</div>
+      </a>
+      <a class="skypool-doc-card glass-card" href="https://skypool.xyz/docs" target="_blank" onclick="showToast('📄 打开API参考文档','success')">
+        <div class="skypool-doc-icon">📚</div>
+        <div class="skypool-doc-title">API 参考</div>
+        <div class="skypool-doc-desc">完整的 OpenAI 兼容接口文档</div>
+      </a>
+      <a class="skypool-doc-card glass-card" href="https://skypool.xyz/docs" target="_blank" onclick="showToast('📄 打开Provider接入指南','success')">
+        <div class="skypool-doc-icon">🖥️</div>
+        <div class="skypool-doc-title">Provider 接入</div>
+        <div class="skypool-doc-desc">算力节点注册与配置</div>
+      </a>
+      <a class="skypool-doc-card glass-card" href="https://skypool.xyz/docs" target="_blank" onclick="showToast('📄 查看价格说明','success')">
+        <div class="skypool-doc-icon">💰</div>
+        <div class="skypool-doc-title">价格说明</div>
+        <div class="skypool-doc-desc">Token 计费与结算规则</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PAGE: DEVELOPER PORTAL ============ -->
+<section id="page-dev" class="page">
+  <div class="page-header">
+    <h1 data-i18n="dev.title">💻 开发者门户</h1>
+    <p data-i18n="dev.subtitle">开放共建 · 社区驱动 · 共同优化 AIX Token Exchange</p>
+  </div>
+
+  <!-- Tech Stack Hero -->
+  <div class="dev-hero-section">
+    <div class="dev-hero-content glass-card">
+      <div class="dev-hero-icon">🔧</div>
+      <h2 class="dev-hero-title" data-i18n="dev.hero_title">一起构建下一代 AI 交易平台</h2>
+      <p class="dev-hero-desc" data-i18n="dev.hero_desc">AIX Token Exchange 是开源社区驱动的项目。无论你是前端、后端、区块链还是 AI 工程师，欢迎加入我们。</p>
+      <div class="dev-tech-stack">
+        <span class="dev-tech-badge" style="background:rgba(255,213,0,0.12);color:#ffd500">⚡ Bun</span>
+        <span class="dev-tech-badge" style="background:rgba(0,212,255,0.12);color:var(--accent-cyan)">🖖 Vite</span>
+        <span class="dev-tech-badge" style="background:rgba(255,107,53,0.12);color:#ff6b35">🔥 HTML/CSS/JS</span>
+        <span class="dev-tech-badge" style="background:rgba(0,255,136,0.12);color:var(--accent-green)">📊 Chart.js</span>
+        <span class="dev-tech-badge" style="background:rgba(139,92,246,0.12);color:var(--accent-purple)">🌐 i18n</span>
+        <span class="dev-tech-badge" style="background:rgba(59,130,246,0.12);color:#3b82f6">🐍 Python</span>
+      </div>
+      <div class="dev-hero-actions">
+        <button class="btn-accent btn-lg" onclick="showToast('🔗 仓库链接已复制到剪贴板','success')">📋 复制仓库地址</button>
+        <button class="btn-glass btn-lg" onclick="showToast('📄 贡献指南已打开','success')">📖 贡献指南</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Start -->
+  <div class="dev-section">
+    <h2 class="section-title" data-i18n="dev.quickstart_title">🚀 快速开始</h2>
+    <div class="dev-cmd-grid">
+      <div class="dev-cmd-card glass-card">
+        <div class="dev-cmd-step">1</div>
+        <div class="dev-cmd-label" data-i18n="dev.step1">克隆仓库</div>
+        <div class="dev-cmd-code"><code>git clone https://github.com/aix/token-exchange.git</code><button class="btn-ghost" onclick="copyText(this.previousElementSibling.textContent)" style="width:auto;padding:4px 8px;font-size:12px">📋</button></div>
+      </div>
+      <div class="dev-cmd-card glass-card">
+        <div class="dev-cmd-step">2</div>
+        <div class="dev-cmd-label" data-i18n="dev.step2">安装依赖</div>
+        <div class="dev-cmd-code"><code>bun install</code><button class="btn-ghost" onclick="copyText(this.previousElementSibling.textContent)" style="width:auto;padding:4px 8px;font-size:12px">📋</button></div>
+      </div>
+      <div class="dev-cmd-card glass-card">
+        <div class="dev-cmd-step">3</div>
+        <div class="dev-cmd-label" data-i18n="dev.step3">启动开发</div>
+        <div class="dev-cmd-code"><code>bun run dev</code><button class="btn-ghost" onclick="copyText(this.previousElementSibling.textContent)" style="width:auto;padding:4px 8px;font-size:12px">📋</button></div>
+      </div>
+      <div class="dev-cmd-card glass-card">
+        <div class="dev-cmd-step">4</div>
+        <div class="dev-cmd-label" data-i18n="dev.step4">构建生产</div>
+        <div class="dev-cmd-code"><code>bun run build</code><button class="btn-ghost" onclick="copyText(this.previousElementSibling.textContent)" style="width:auto;padding:4px 8px;font-size:12px">📋</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contribution Flow -->
+  <div class="dev-section">
+    <h2 class="section-title" data-i18n="dev.contribute_title">🤝 贡献流程</h2>
+    <div class="dev-flow">
+      <div class="dev-flow-step">
+        <div class="dev-flow-num">1</div>
+        <div class="dev-flow-icon">🍴</div>
+        <div class="dev-flow-text"><strong data-i18n="dev.flow1_title">Fork 仓库</strong><span data-i18n="dev.flow1_desc">点击 GitHub 上的 Fork 按钮创建你的副本</span></div>
+      </div>
+      <div class="dev-flow-arrow">→</div>
+      <div class="dev-flow-step">
+        <div class="dev-flow-num">2</div>
+        <div class="dev-flow-icon">🌿</div>
+        <div class="dev-flow-text"><strong data-i18n="dev.flow2_title">创建分支</strong><span data-i18n="dev.flow2_desc">git checkout -b feature/your-feature-name</span></div>
+      </div>
+      <div class="dev-flow-arrow">→</div>
+      <div class="dev-flow-step">
+        <div class="dev-flow-num">3</div>
+        <div class="dev-flow-icon">✏️</div>
+        <div class="dev-flow-text"><strong data-i18n="dev.flow3_title">编写代码</strong><span data-i18n="dev.flow3_desc">遵循现有代码风格，添加必要注释</span></div>
+      </div>
+      <div class="dev-flow-arrow">→</div>
+      <div class="dev-flow-step">
+        <div class="dev-flow-num">4</div>
+        <div class="dev-flow-icon">✅</div>
+        <div class="dev-flow-text"><strong data-i18n="dev.flow4_title">提交 PR</strong><span data-i18n="dev.flow4_desc">提交 Pull Request，等待审核合并</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dev Stats -->
+  <div class="dev-section">
+    <h2 class="section-title" data-i18n="dev.stats_title">📊 项目数据</h2>
+    <div class="dev-stats-grid">
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">⭐</div>
+        <div class="dev-stat-value" id="devStars">1,284</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_stars">Star</div>
+      </div>
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">🍴</div>
+        <div class="dev-stat-value" id="devForks">356</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_forks">Fork</div>
+      </div>
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">👥</div>
+        <div class="dev-stat-value" id="devContributors">48</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_contributors">贡献者</div>
+      </div>
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">🔄</div>
+        <div class="dev-stat-value" id="devCommits">2,847</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_commits">提交数</div>
+      </div>
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">📦</div>
+        <div class="dev-stat-value" id="devReleases">24</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_releases">版本发布</div>
+      </div>
+      <div class="dev-stat-card glass-card">
+        <div class="dev-stat-icon">🌍</div>
+        <div class="dev-stat-value" id="devLanguages">4</div>
+        <div class="dev-stat-label" data-i18n="dev.stat_languages">支持语言</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dev Guidelines -->
+  <div class="dev-section">
+    <div class="dev-guidelines glass-card">
+      <h3 data-i18n="dev.guidelines_title">📋 开发规范</h3>
+      <div class="dev-guidelines-grid">
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">📐</span>
+          <div>
+            <strong data-i18n="dev.guide1_title">代码风格</strong>
+            <p data-i18n="dev.guide1_desc">遵循项目现有风格，保持代码简洁可读</p>
+          </div>
+        </div>
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">🧪</span>
+          <div>
+            <strong data-i18n="dev.guide2_title">测试覆盖</strong>
+            <p data-i18n="dev.guide2_desc">新功能需包含测试，确保不破坏现有功能</p>
+          </div>
+        </div>
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">📝</span>
+          <div>
+            <strong data-i18n="dev.guide3_title">提交信息</strong>
+            <p data-i18n="dev.guide3_desc">使用清晰语义化的 commit message</p>
+          </div>
+        </div>
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">🔒</span>
+          <div>
+            <strong data-i18n="dev.guide4_title">安全优先</strong>
+            <p data-i18n="dev.guide4_desc">不要提交敏感信息，遵循安全最佳实践</p>
+          </div>
+        </div>
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">🌐</span>
+          <div>
+            <strong data-i18n="dev.guide5_title">多语言</strong>
+            <p data-i18n="dev.guide5_desc">新增文案需添加 i18n 多语言支持</p>
+          </div>
+        </div>
+        <div class="dev-guideline-item">
+          <span class="dev-guideline-icon">📖</span>
+          <div>
+            <strong data-i18n="dev.guide6_title">文档同步</strong>
+            <p data-i18n="dev.guide6_desc">代码变更时同步更新相关文档</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER MODAL ============ -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-container glass-card">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-logo">AIX<span class="accent">/TOKEN</span></div>
+      <h2 id="regModalTitle" data-i18n="auth.register_title">🚀 注册即享全平台服务</h2>
+      <p id="regModalDesc" data-i18n="auth.register_desc">注册送 1000 积分 · 自动开通 286+ 模型 · 邀请得 16 元</p>
+    </div>
+    <div class="register-form">
+      <div class="register-tabs">
+        <button class="reg-tab active" data-tab="login" onclick="switchRegTab('login')">登录</button>
+        <button class="reg-tab" data-tab="register" onclick="switchRegTab('register')">注册</button>
+      </div>
+
+      <!-- OAuth Buttons -->
+      <div class="oauth-section">
+        <button class="oauth-btn oauth-github" onclick="oauthLogin('github')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </button>
+        <button class="oauth-btn oauth-google" onclick="oauthLogin('google')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Google
+        </button>
+        <button class="oauth-btn oauth-outlook" onclick="oauthLogin('outlook')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#0078D4" d="M24 7.5v10.5c0 .6-.4 1-1 1h-1l-8-5.5v-2.2L22 6.5h1c.6 0 1 .4 1 1z"/><path fill="#0078D4" d="M11 4.5h8c.6 0 1 .4 1 1v13c0 .6-.4 1-1 1h-8V4.5z" opacity=".5"/><path fill="#0078D4" d="M1 6.8L11 4.5v15L1 17.2V6.8z" opacity=".8"/><path fill="#fff" d="M4 10.5c0 1.7 1 2.8 2.5 2.8S9 12.2 9 10.5 8 7.7 6.5 7.7 4 8.8 4 10.5zM5.5 10.5c0-.9.4-1.4 1-1.4s1 .5 1 1.4-.4 1.4-1 1.4-1-.5-1-1.4z"/></svg>
+          Outlook / 微软
+        </button>
+      </div>
+      <div class="oauth-divider"><span>或使用邮箱</span></div>
+      <div class="form-group"><label>邮箱地址</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+      <div class="form-group"><label>密码</label><input type="password" id="regPassword" placeholder="••••••••"></div>
+      <div class="form-group" id="forgotPwdLink" style="display:none;text-align:right;margin:-8px 0 12px">
+        <a href="#" onclick="event.preventDefault(); openForgotPassword()" data-i18n="auth.forgot_pwd" style="color:var(--accent-cyan);font-size:13px;text-decoration:none">忘记密码？</a>
+      </div>
+      <div class="form-group" id="confirmPwdGroup" style="display:none"><label>确认密码</label><input type="password" id="regConfirm" placeholder="••••••••"></div>
+      <div class="form-group" id="inviteCodeGroup"><label>邀请码（选填）</label><input type="text" id="regInviteCode" placeholder="输入邀请码获额外奖励"></div>
+      <div class="register-benefits">
+        <div class="benefit-item">✅ 免费得 1000 积分</div>
+        <div class="benefit-item">✅ 全平台 286+ 模型</div>
+        <div class="benefit-item">✅ 统一 API Key</div>
+        <div class="benefit-item">✅ 肖像维权免费试用</div>
+      </div>
+      <button class="btn-accent btn-full" onclick="handleRegister()">🚀 创建统一账号 →</button>
+      <p class="register-note">注册即表示同意 <a href="#">服务条款</a> 和 <a href="#">隐私政策</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PASSWORD RESET MODAL ============ -->
+<div class="modal-overlay" id="resetPwdModal">
+  <div class="modal-container glass-card" style="max-width:420px">
+    <button class="modal-close" onclick="closeResetPwd()">✕</button>
+    <div class="modal-header">
+      <div class="modal-logo">AIX<span class="accent">/TOKEN</span></div>
+      <h2 id="resetPwdTitle" data-i18n="auth.reset_title">🔑 重置密码</h2>
+      <p id="resetPwdDesc" style="color:var(--text-secondary);font-size:13px" data-i18n="auth.reset_desc">输入邮箱地址，我们将发送重置验证码</p>
+    </div>
+
+    <!-- Step 1: Enter Email -->
+    <div id="resetStep1">
+      <div class="form-group"><label>邮箱地址</label><input type="email" id="resetEmail" placeholder="your@email.com"></div>
+      <button class="btn-accent btn-full" onclick="sendResetCode()" id="sendCodeBtn" data-i18n="auth.send_code">📧 发送验证码</button>
+    </div>
+
+    <!-- Step 2: Enter Code + New Password -->
+    <div id="resetStep2" style="display:none">
+      <div class="form-group"><label>验证码</label><input type="text" id="resetCode" placeholder="输入6位验证码" maxlength="6" style="font-family:var(--font-mono);letter-spacing:4px;font-size:20px;text-align:center"></div>
+      <div class="form-group"><label>新密码</label><input type="password" id="resetNewPwd" placeholder="至少6位"></div>
+      <div class="form-group"><label>确认新密码</label><input type="password" id="resetConfirmPwd" placeholder="再次输入新密码"></div>
+      <button class="btn-accent btn-full" onclick="resetPassword()">✅ 重置密码</button>
+      <p style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted)">
+        <a href="#" onclick="event.preventDefault(); backToResetStep1()" style="color:var(--text-muted)">← 重新发送验证码</a>
+      </p>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div id="resetStep3" style="display:none;text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <h3 data-i18n="auth.reset_success_title">密码重置成功</h3>
+      <p style="color:var(--text-secondary);margin:8px 0 20px" data-i18n="auth.reset_success_desc">请使用新密码登录</p>
+      <button class="btn-accent btn-full" onclick="closeResetPwd()" data-i18n="auth.go_login">🔐 去登录</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WITHDRAW MODAL ============ -->
+<div class="modal-overlay" id="withdrawModal">
+  <div class="modal-container glass-card" style="max-width:420px">
+    <button class="modal-close" onclick="closeModal('withdrawModal')">✕</button>
+    <h2>💸 提现</h2>
+    <p style="color:var(--text-secondary);margin-bottom:16px">Token 资产可提现 · 邀请奖励仅可购Token</p>
+    <div class="form-group"><label>提现金额 (USDT)</label><input type="number" id="withdrawAmount" placeholder="最低 10 USDT"></div>
+    <div class="form-group"><label>提现地址 / 账户</label><input type="text" id="withdrawAddress" placeholder="钱包地址或支付宝/微信"></div>
+    <div class="form-group"><label>选择方式</label>
+      <select id="withdrawMethod" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary)">
+        <option value="usdt">USDT (ERC-20)</option>
+        <option value="alipay">支付宝</option>
+        <option value="wechat">微信支付</option>
+      </select>
+    </div>
+    <div class="trade-info" style="margin:12px 0"><div class="info-row"><span>手续费</span><span>1%</span></div></div>
+    <button class="btn-accent btn-full" onclick="handleWithdraw()">确认提现</button>
+  </div>
+</div>
+
+<!-- ============ DEPOSIT MODAL ============ -->
+<div class="modal-overlay" id="depositModal">
+  <div class="modal-container glass-card" style="max-width:460px">
+    <button class="modal-close" onclick="closeModal('depositModal')">✕</button>
+    <h2>📥 充值</h2>
+    <p style="color:var(--text-secondary);margin-bottom:16px">选择充值方式，极速到账</p>
+    <div class="deposit-tabs" style="display:flex;gap:4px;margin-bottom:16px;background:var(--bg-glass);border-radius:var(--radius-sm);padding:3px">
+      <button class="deposit-tab active" onclick="switchDepositTab('crypto')" data-tab="crypto" style="flex:1;padding:10px;border-radius:6px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:var(--accent-gradient);color:#fff;font-family:var(--font-sans)">加密货币</button>
+      <button class="deposit-tab" onclick="switchDepositTab('fiat')" data-tab="fiat" style="flex:1;padding:10px;border-radius:6px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--text-muted);font-family:var(--font-sans)">法币</button>
+      <button class="deposit-tab" onclick="switchDepositTab('card')" data-tab="card" style="flex:1;padding:10px;border-radius:6px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--text-muted);font-family:var(--font-sans)">国际卡</button>
+    </div>
+    <!-- Crypto tab -->
+    <div id="depositCrypto" class="deposit-panel">
+      <div class="form-group">
+        <label>选择币种</label>
+        <select id="depositCoin" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);font-family:var(--font-sans)">
+          <option value="USDT">USDT (ERC-20)</option>
+          <option value="USDT_TRC20">USDT (TRC-20)</option>
+          <option value="ETH">ETH</option>
+          <option value="BTC">BTC</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>充值金额</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="deposit-amount-preset" onclick="setDepositAmount(50)">50 USDT</button>
+          <button class="deposit-amount-preset" onclick="setDepositAmount(100)">100 USDT</button>
+          <button class="deposit-amount-preset" onclick="setDepositAmount(500)">500 USDT</button>
+          <button class="deposit-amount-preset" onclick="setDepositAmount(1000)">1000 USDT</button>
+        </div>
+        <input type="number" id="depositAmount" placeholder="自定义金额" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);font-size:16px;outline:none;font-family:var(--font-mono)">
+      </div>
+      <div class="deposit-address-box glass-card" style="padding:16px;text-align:center;margin-bottom:12px">
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">充值地址</div>
+        <div style="font-size:13px;font-family:var(--font-mono);color:var(--accent-cyan);word-break:break-all;background:rgba(0,0,0,0.2);padding:10px;border-radius:6px" id="depositAddress">0x742d35Cc6634C0532925a3b844Bc4a0b5e8aBc2f</div>
+        <button class="btn-ghost" onclick="copyDepositAddress()" style="width:auto;padding:6px 14px;margin-top:8px;border:1px solid var(--border-glass);border-radius:6px;color:var(--text-secondary);cursor:pointer;background:transparent;font-family:var(--font-sans)">📋 复制地址</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center">⚠️ 充值需 12 个网络确认后到账</p>
+    </div>
+    <!-- Fiat tab -->
+    <div id="depositFiat" class="deposit-panel" style="display:none">
+      <div class="form-group">
+        <label>金额 (CNY)</label>
+        <input type="number" id="depositFiatAmount" placeholder="输入充值金额" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);font-size:16px;outline:none;font-family:var(--font-mono)">
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <button class="btn-primary" style="flex:1;justify-content:center" onclick="showToast('📱 支付宝扫码支付已打开','success')">支付宝</button>
+        <button class="btn-primary" style="flex:1;justify-content:center" onclick="showToast('📱 微信扫码支付已打开','success')">微信支付</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center">⚡ 法币充值 1-5 分钟到账</p>
+    </div>
+    <!-- Card tab -->
+    <div id="depositCard" class="deposit-panel" style="display:none">
+      <div class="form-group">
+        <label>金额 (USD)</label>
+        <input type="number" id="depositCardAmount" placeholder="输入金额" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);font-size:16px;outline:none;font-family:var(--font-mono)">
+      </div>
+      <div class="form-group">
+        <label>卡号</label>
+        <input type="text" placeholder="4242 4242 4242 4242" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);outline:none;font-family:var(--font-mono)">
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="form-group" style="flex:1">
+          <label>有效期</label>
+          <input type="text" placeholder="MM/YY" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);outline:none;font-family:var(--font-mono)">
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>CVV</label>
+          <input type="text" placeholder="123" style="width:100%;padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border-glass);color:var(--text-primary);outline:none;font-family:var(--font-mono)">
+        </div>
+      </div>
+      <button class="btn-accent btn-full" onclick="handleCardPayment()" style="margin-top:8px">💳 确认支付</button>
+      <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:8px">🔒 256-bit SSL 加密 · 安全支付</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ API INFO MODAL ============ -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal-container glass-card" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal('apiModal')">✕</button>
+    <div class="modal-header">
+      <div class="modal-logo" id="apiModalModelIcon">🧠</div>
+      <h2 id="apiModalTitle">GPT-4o</h2>
+      <p id="apiModalProvider" style="color:var(--text-muted);font-size:13px">OpenAI</p>
+    </div>
+    <div class="api-modal-section">
+      <div class="api-modal-field">
+        <span class="api-modal-label" data-i18n="api.endpoint">API Endpoint</span>
+        <div class="api-modal-value mono" id="apiModalEndpoint">https://a.skypool.xyz/v1/chat/completions</div>
+      </div>
+      <div class="api-modal-field">
+        <span class="api-modal-label" data-i18n="api.model_id">Model ID</span>
+        <div class="api-modal-value mono" id="apiModalModelId">gpt-4o</div>
+      </div>
+      <div class="api-modal-field">
+        <span class="api-modal-label" data-i18n="api.api_key">API Key</span>
+        <div class="api-modal-value-row">
+          <input type="password" class="api-modal-key-input" id="apiModalKey" value="sk-aix-xxxxxxxxxxxx" readonly>
+          <button class="btn-ghost api-modal-copy-btn" onclick="copyApiModalKey()">📋</button>
+        </div>
+      </div>
+    </div>
+    <div class="api-modal-tabs">
+      <button class="api-modal-tab active" onclick="switchApiTab('curl')" data-tab="curl">cURL</button>
+      <button class="api-modal-tab" onclick="switchApiTab('python')" data-tab="python">Python</button>
+      <button class="api-modal-tab" onclick="switchApiTab('js')" data-tab="js">JavaScript</button>
+    </div>
+    <div class="api-modal-code">
+      <pre id="apiModalCode"><code>curl https://a.skypool.xyz/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-aix-xxxxxxxxxxxx" \
+  -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "temperature": 0.7
+  }'</code></pre>
+      <button class="btn-ghost api-modal-copy-code" onclick="copyApiModalCode()" data-i18n="api.copy_code">📋 复制代码</button>
+    </div>
+    <div class="api-modal-actions">
+      <button class="btn-accent" onclick="useModelFromApi()" data-i18n="api.use_playground">🚀 在 Playground 中使用</button>
+      <button class="btn-glass" onclick="closeModal('apiModal')" data-i18n="common.close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <a href="#dev" class="footer-dev-link" data-i18n="nav.dev">💻 开发者</a>
+</footer>
+
+</body>
+</html>

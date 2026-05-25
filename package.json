@@ -1,0 +1,21 @@
+{
+  "name": "token-exchange",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "serve": "python3 -m http.server 3000",
+    "proxy": "node proxy-server.js",
+    "dev:proxy": "node proxy-server.js & vite --host 0.0.0.0 --port 3000",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "chart.js": "4.4.1"
+  }
+}
